@@ -599,6 +599,30 @@
                 'Tomba Brion/foto2.jpg',
                 'Tomba Brion/foto3.jpg',
                 'Tomba Brion/foto4.jpg'
+            ],
+            'gallery-9': [
+                'Sambuceto/foto1.jpg',
+                'Sambuceto/foto2.jpg',
+                'Sambuceto/foto3.jpg',
+                'Sambuceto/foto4.jpg',
+                'Sambuceto/foto5.jpg',
+                'Sambuceto/foto6.jpg',
+                'Sambuceto/foto7.jpg',
+                'Sambuceto/foto8.jpg',
+                'Sambuceto/foto9.jpg',
+                'Sambuceto/foto10.jpg',
+                'Sambuceto/foto11.jpg',
+                'Sambuceto/foto12.jpg',
+                'Sambuceto/foto13.jpg',
+                'Sambuceto/foto14.jpg',
+                'Sambuceto/foto15.jpg',
+                'Sambuceto/foto16.jpg',
+                'Sambuceto/foto17.jpg',
+                'Sambuceto/foto18.jpg',
+                'Sambuceto/foto19.jpg',
+                'Sambuceto/foto20.jpg',
+                'Sambuceto/foto21.jpg',
+                'Sambuceto/foto22.jpg'
             ]
         };
 
@@ -607,14 +631,16 @@
             'gallery-5': 'SNIA',
             'gallery-6': 'FELLARIA',
             'gallery-7': 'VALPELLINE',
-            'gallery-8': 'TOMBA BRION'
+            'gallery-8': 'TOMBA BRION',
+            'gallery-9': 'SAMBUCETO'
         };
         const galleryTags = {
             'gallery-1': 'architettura',
             'gallery-5': 'architettura',
             'gallery-6': 'natura',
             'gallery-7': 'natura',
-            'gallery-8': 'architettura'
+            'gallery-8': 'architettura',
+            'gallery-9': 'architettura'
         };
 
         let currentFilter = 'tutti';
@@ -864,6 +890,8 @@
                 renderState('gallery', 'gallery-7');
             } else if (hash === '#9') {
                 renderState('gallery', 'gallery-8');
+            } else if (hash === '#10') {
+                renderState('gallery', 'gallery-9');
             } else {
                 renderState('home');
             }
