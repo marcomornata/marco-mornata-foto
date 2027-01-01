@@ -60,13 +60,6 @@
 
         button, .tag-btn { cursor: pointer; }
 
-        /* Nomi sotto le anteprime delle gallerie */
-        .overview-card span {
-            font-size: 11px !important;
-            letter-spacing: 2.5px !important;
-            opacity: 0.6;
-        }
-
         button:hover, .tag-btn:hover { opacity: 0.5; }
 
         /* STILE SPECIFICO PER I TAG DI FILTRAGGIO */
@@ -251,7 +244,6 @@
             cursor: pointer;
             display: flex;
             flex-direction: column;
-            gap: 3px;
             transition: transform 0.3s ease, opacity 0.3s ease;
         }
 
@@ -859,11 +851,7 @@
                     img.src = photos[0];
                     if (img.complete) img.classList.add('loaded');
 
-                    const label = document.createElement('span');
-                    label.textContent = galleryNames[galleryId] || `GALLERIA ${index + 1}`;
-
                     card.appendChild(img);
-                    card.appendChild(label);
 
                     const visibleCardCount = col1.children.length + col2.children.length;
                     if (galleryId === 'gallery-8') {
