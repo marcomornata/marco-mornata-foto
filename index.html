@@ -1092,6 +1092,12 @@
             }
 
             const galleryKeys = Object.keys(contentGalleries);
+            const visibleGalleryIds = galleryKeys.filter(galleryId => {
+                if (filter !== 'tutti' && galleryTags[galleryId] !== filter) return false;
+                const photos = contentGalleries[galleryId];
+                return photos && photos.length > 0;
+            });
+            const lastVisibleGalleryId = visibleGalleryIds[visibleGalleryIds.length - 1];
             
             galleryKeys.forEach((galleryId, index) => {
                 if (filter !== 'tutti' && galleryTags[galleryId] !== filter) return;
@@ -1111,7 +1117,9 @@
                     card.appendChild(img);
 
                     const visibleCardCount = columns.reduce((total, column) => total + column.children.length, 0);
-                    if (galleryId === 'gallery-8') {
+                    if (isMobileLayout && galleryId === lastVisibleGalleryId) {
+                        columns[1].appendChild(card);
+                    } else if (galleryId === 'gallery-8') {
                         columns[1].appendChild(card);
                     } else if (galleryId === 'gallery-9') {
                         columns[0].appendChild(card);
