@@ -226,7 +226,7 @@
         .overview-grid {
             display: flex;
             gap: 10px;
-            max-width: 900px;
+            max-width: 1600px;
             margin: 0 auto;
             align-items: flex-start;
             padding: 0 40px 60px 40px;
@@ -237,6 +237,7 @@
             flex-direction: column;
             gap: 10px;
             flex: 1;
+            min-width: 0;
             width: 50%;
         }
 
@@ -418,6 +419,7 @@
             }
             .tags-container { gap: 18px; }
             .overview-grid, .gallery-list { padding: 0 20px 40px 20px; gap: 20px; }
+            .overview-grid { max-width: 100%; }
             .overview-grid, .masonry-col { gap: 10px; }
             button, .top-nav-btn, .tag-btn { font-size: 12px !important; }
             .home-content-box { max-width: 85vw; margin-top: -65px; padding: 0 10px; }
@@ -544,11 +546,28 @@
         const defaultViewportContent = viewportMeta?.content;
         let zoomResetTimeout;
         let homeLogoAnimationTimeout;
+        let overviewResizeTimeout;
 
         const contentGalleries = {
             'gallery-1': [
-                'galleria1/foto1.jpg',
-                'galleria1/foto2.jpg'
+                'Tresigallo/foto1.jpg',
+                'Tresigallo/foto2.jpg',
+                'Tresigallo/foto3.jpg',
+                'Tresigallo/foto4.jpg',
+                'Tresigallo/foto5.jpg',
+                'Tresigallo/foto6.jpg',
+                'Tresigallo/foto7.jpg',
+                'Tresigallo/foto8.jpg',
+                'Tresigallo/foto9.jpg',
+                'Tresigallo/foto10.jpg',
+                'Tresigallo/foto11.jpg',
+                'Tresigallo/foto12.jpg',
+                'Tresigallo/foto13.jpg',
+                'Tresigallo/foto14.jpg',
+                'Tresigallo/foto15.jpg',
+                'Tresigallo/foto16.jpg',
+                'Tresigallo/foto17.jpg',
+                'Tresigallo/foto18.jpg'
             ],
             'gallery-5': [
                 'Snia/foto1.jpg',
@@ -615,6 +634,187 @@
                 'Sambuceto/foto20.jpg',
                 'Sambuceto/foto21.jpg',
                 'Sambuceto/foto22.jpg'
+            ],
+            'gallery-10': [
+                'Alberobello/foto1.jpg',
+                'Alberobello/foto2.jpg',
+                'Alberobello/foto3.jpg',
+                'Alberobello/foto4.jpg',
+                'Alberobello/foto5.jpg',
+                'Alberobello/foto6.jpg'
+            ],
+            'gallery-11': [
+                'Basilica Siracusa/foto1.jpg',
+                'Basilica Siracusa/foto2.jpg',
+                'Basilica Siracusa/foto3.jpg',
+                'Basilica Siracusa/foto4.jpg',
+                'Basilica Siracusa/foto5.jpg',
+                'Basilica Siracusa/foto6.jpg'
+            ],
+            'gallery-12': [
+                'Castel del Monte/foto1.jpg',
+                'Castel del Monte/foto2.jpg',
+                'Castel del Monte/foto3.jpg',
+                'Castel del Monte/foto4.jpg',
+                'Castel del Monte/foto5.jpg',
+                'Castel del Monte/foto6.jpg',
+                'Castel del Monte/foto7.jpg'
+            ],
+            'gallery-13': [
+                'Cattedrale Taranto, Gio Ponti/foto1.jpg',
+                'Cattedrale Taranto, Gio Ponti/foto2.jpg',
+                'Cattedrale Taranto, Gio Ponti/foto3.jpg',
+                'Cattedrale Taranto, Gio Ponti/foto4.jpg',
+                'Cattedrale Taranto, Gio Ponti/foto5.jpg'
+            ],
+            'gallery-14': [
+                'Chiesa Arrighetti/foto1.jpg',
+                'Chiesa Arrighetti/foto2.jpg',
+                'Chiesa Arrighetti/foto3.jpg'
+            ],
+            'gallery-15': [
+                'Chiesa di S. Maria Annunciata presso l\'Ospedale Maggiore, Gio Ponti/foto1.jpg',
+                'Chiesa di S. Maria Annunciata presso l\'Ospedale Maggiore, Gio Ponti/foto2.jpg',
+                'Chiesa di S. Maria Annunciata presso l\'Ospedale Maggiore, Gio Ponti/foto3.jpg',
+                'Chiesa di S. Maria Annunciata presso l\'Ospedale Maggiore, Gio Ponti/foto4.jpg',
+                'Chiesa di S. Maria Annunciata presso l\'Ospedale Maggiore, Gio Ponti/foto5.jpg',
+                'Chiesa di S. Maria Annunciata presso l\'Ospedale Maggiore, Gio Ponti/foto6.jpg'
+            ],
+            'gallery-16': [
+                'Chiesa di San Paolo, Caltanissetta, Giuseppe Salamone/foto1.jpg',
+                'Chiesa di San Paolo, Caltanissetta, Giuseppe Salamone/foto2.jpg'
+            ],
+            'gallery-17': [
+                'Cimitero di Jesi/foto1.jpg',
+                'Cimitero di Jesi/foto2.jpg',
+                'Cimitero di Jesi/foto3.jpg',
+                'Cimitero di Jesi/foto4.jpg',
+                'Cimitero di Jesi/foto5.jpg',
+                'Cimitero di Jesi/foto6.jpg',
+                'Cimitero di Jesi/foto7.jpg',
+                'Cimitero di Jesi/foto8.jpg',
+                'Cimitero di Jesi/foto9.jpg',
+                'Cimitero di Jesi/foto10.jpg',
+                'Cimitero di Jesi/foto11.jpg'
+            ],
+            'gallery-18': [
+                'Collegio di Milano, Marco Zanuso/foto1.jpg',
+                'Collegio di Milano, Marco Zanuso/foto2.jpg'
+            ],
+            'gallery-19': [
+                'Cretto di Burri/foto1.jpg',
+                'Cretto di Burri/foto2.jpg',
+                'Cretto di Burri/foto3.jpg',
+                'Cretto di Burri/foto4.jpg',
+                'Cretto di Burri/foto5.jpg'
+            ],
+            'gallery-20': [
+                'Gibellina Nuova/foto1.jpg',
+                'Gibellina Nuova/foto2.jpg',
+                'Gibellina Nuova/foto3.jpg',
+                'Gibellina Nuova/foto4.jpg',
+                'Gibellina Nuova/foto5.jpg',
+                'Gibellina Nuova/foto6.jpg',
+                'Gibellina Nuova/foto7.jpg',
+                'Gibellina Nuova/foto8.jpg'
+            ],
+            'gallery-21': [
+                'La Chiesa di San Francesco d\'Assisi al Fopponino/foto1.jpg',
+                'La Chiesa di San Francesco d\'Assisi al Fopponino/foto2.jpg',
+                'La Chiesa di San Francesco d\'Assisi al Fopponino/foto3.jpg'
+            ],
+            'gallery-22': [
+                'Labirinto di Arianna/foto1.jpg',
+                'Labirinto di Arianna/foto2.jpg',
+                'Labirinto di Arianna/foto3.jpg',
+                'Labirinto di Arianna/foto4.jpg',
+                'Labirinto di Arianna/foto5.jpg'
+            ],
+            'gallery-23': [
+                'Matera/foto1.jpg',
+                'Matera/foto2.jpg'
+            ],
+            'gallery-24': [
+                'Monte Amiata, Aldo Rossi e Carlo Aymonino/foto1.jpg',
+                'Monte Amiata, Aldo Rossi e Carlo Aymonino/foto2.jpg',
+                'Monte Amiata, Aldo Rossi e Carlo Aymonino/foto3.jpg',
+                'Monte Amiata, Aldo Rossi e Carlo Aymonino/foto4.jpg',
+                'Monte Amiata, Aldo Rossi e Carlo Aymonino/foto5.jpg',
+                'Monte Amiata, Aldo Rossi e Carlo Aymonino/foto6.jpg',
+                'Monte Amiata, Aldo Rossi e Carlo Aymonino/foto7.jpg',
+                'Monte Amiata, Aldo Rossi e Carlo Aymonino/foto8.jpg',
+                'Monte Amiata, Aldo Rossi e Carlo Aymonino/foto9.jpg',
+                'Monte Amiata, Aldo Rossi e Carlo Aymonino/foto10.jpg'
+            ],
+            'gallery-25': [
+                'Palazzo Steri/foto1.jpg',
+                'Palazzo Steri/foto2.jpg',
+                'Palazzo Steri/foto3.jpg',
+                'Palazzo Steri/foto4.jpg',
+                'Palazzo Steri/foto5.jpg'
+            ],
+            'gallery-26': [
+                'Perugia/foto1.jpg',
+                'Perugia/foto2.jpg',
+                'Perugia/foto3.jpg',
+                'Perugia/foto4.jpg',
+                'Perugia/foto5.jpg',
+                'Perugia/foto6.jpg',
+                'Perugia/foto7.jpg',
+                'Perugia/foto8.jpg',
+                'Perugia/foto9.jpg',
+                'Perugia/foto10.jpg',
+                'Perugia/foto11.jpg'
+            ],
+            'gallery-27': [
+                'Piazza del Bacio, Perugia, Aldo Rossi/foto1.jpg',
+                'Piazza del Bacio, Perugia, Aldo Rossi/foto2.jpg',
+                'Piazza del Bacio, Perugia, Aldo Rossi/foto3.jpg',
+                'Piazza del Bacio, Perugia, Aldo Rossi/foto4.jpg',
+                'Piazza del Bacio, Perugia, Aldo Rossi/foto5.jpg',
+                'Piazza del Bacio, Perugia, Aldo Rossi/foto6.jpg',
+                'Piazza del Bacio, Perugia, Aldo Rossi/foto7.jpg',
+                'Piazza del Bacio, Perugia, Aldo Rossi/foto8.jpg',
+                'Piazza del Bacio, Perugia, Aldo Rossi/foto9.jpg',
+                'Piazza del Bacio, Perugia, Aldo Rossi/foto10.jpg',
+                'Piazza del Bacio, Perugia, Aldo Rossi/foto11.jpg',
+                'Piazza del Bacio, Perugia, Aldo Rossi/foto12.jpg'
+            ],
+            'gallery-28': [
+                'San Vigilio Uno, Famagosta, Gio Ponti/foto1.jpg',
+                'San Vigilio Uno, Famagosta, Gio Ponti/foto2.jpg',
+                'San Vigilio Uno, Famagosta, Gio Ponti/foto3.jpg',
+                'San Vigilio Uno, Famagosta, Gio Ponti/foto4.jpg'
+            ],
+            'gallery-29': [
+                'Santissimo Crocifisso/foto1.jpg',
+                'Santissimo Crocifisso/foto2.jpg',
+                'Santissimo Crocifisso/foto3.jpg',
+                'Santissimo Crocifisso/foto4.jpg'
+            ],
+            'gallery-30': [
+                'Taranto/foto1.jpg',
+                'Taranto/foto2.jpg',
+                'Taranto/foto3.jpg',
+                'Taranto/foto4.jpg',
+                'Taranto/foto5.jpg',
+                'Taranto/foto6.jpg',
+                'Taranto/foto7.jpg',
+                'Taranto/foto8.jpg',
+                'Taranto/foto9.jpg'
+            ],
+            'gallery-31': [
+                'Tempio del Valadier, gola di Frasassi, Giuseppe Valadier/foto1.jpg',
+                'Tempio del Valadier, gola di Frasassi, Giuseppe Valadier/foto2.jpg',
+                'Tempio del Valadier, gola di Frasassi, Giuseppe Valadier/foto3.jpg'
+            ],
+            'gallery-32': [
+                'Valle dei Templi, Agrigento/foto1.jpg',
+                'Valle dei Templi, Agrigento/foto2.jpg',
+                'Valle dei Templi, Agrigento/foto3.jpg',
+                'Valle dei Templi, Agrigento/foto4.jpg',
+                'Valle dei Templi, Agrigento/foto5.jpg',
+                'Valle dei Templi, Agrigento/foto6.jpg'
             ]
         };
 
@@ -624,7 +824,30 @@
             'gallery-6': 'FELLARIA',
             'gallery-7': 'VALPELLINE',
             'gallery-8': 'TOMBA BRION',
-            'gallery-9': 'SAMBUCETO'
+            'gallery-9': 'SAMBUCETO',
+            'gallery-10': 'Alberobello',
+            'gallery-11': 'Basilica Siracusa',
+            'gallery-12': 'Castel del Monte',
+            'gallery-13': 'Cattedrale Taranto, Gio Ponti',
+            'gallery-14': 'Chiesa Arrighetti',
+            'gallery-15': "Chiesa di S. Maria Annunciata presso l'Ospedale Maggiore, Gio Ponti",
+            'gallery-16': 'Chiesa di San Paolo, Caltanissetta, Giuseppe Salamone',
+            'gallery-17': 'Cimitero di Jesi',
+            'gallery-18': 'Collegio di Milano, Marco Zanuso',
+            'gallery-19': 'Cretto di Burri',
+            'gallery-20': 'Gibellina Nuova',
+            'gallery-21': "La Chiesa di San Francesco d'Assisi al Fopponino",
+            'gallery-22': 'Labirinto di Arianna',
+            'gallery-23': 'Matera',
+            'gallery-24': 'Monte Amiata, Aldo Rossi e Carlo Aymonino',
+            'gallery-25': 'Palazzo Steri',
+            'gallery-26': 'Perugia',
+            'gallery-27': 'Piazza del Bacio, Perugia, Aldo Rossi',
+            'gallery-28': 'San Vigilio Uno, Famagosta, Gio Ponti',
+            'gallery-29': 'Santissimo Crocifisso',
+            'gallery-30': 'Taranto',
+            'gallery-31': 'Tempio del Valadier, gola di Frasassi, Giuseppe Valadier',
+            'gallery-32': 'Valle dei Templi, Agrigento'
         };
         const galleryTags = {
             'gallery-1': 'architettura',
@@ -632,7 +855,30 @@
             'gallery-6': 'natura',
             'gallery-7': 'natura',
             'gallery-8': 'architettura',
-            'gallery-9': 'architettura'
+            'gallery-9': 'architettura',
+            'gallery-10': 'architettura',
+            'gallery-11': 'architettura',
+            'gallery-12': 'architettura',
+            'gallery-13': 'architettura',
+            'gallery-14': 'architettura',
+            'gallery-15': 'architettura',
+            'gallery-16': 'architettura',
+            'gallery-17': 'architettura',
+            'gallery-18': 'architettura',
+            'gallery-19': 'architettura',
+            'gallery-20': 'architettura',
+            'gallery-21': 'architettura',
+            'gallery-22': 'architettura',
+            'gallery-23': 'architettura',
+            'gallery-24': 'architettura',
+            'gallery-25': 'architettura',
+            'gallery-26': 'architettura',
+            'gallery-27': 'architettura',
+            'gallery-28': 'architettura',
+            'gallery-29': 'architettura',
+            'gallery-30': 'architettura',
+            'gallery-31': 'architettura',
+            'gallery-32': 'architettura'
         };
 
         let currentFilter = 'tutti';
@@ -767,6 +1013,14 @@
                     description.className = 'gallery-description';
                     description.textContent = 'Uno studio monocromatico sui volumi puri e sui contrasti della Chiesa di San Rocco a Sambuceto, progettata da Mario Botta. La luce che piove dall\'alto esalta il rigore delle linee, la trama dei materiali, ridisegnando lo spazio sacro.';
                     elements.galleryList.appendChild(description);
+                } else {
+                    const galleryNumber = Number(galleryId.replace('gallery-', ''));
+                    if (galleryNumber >= 10) {
+                        const description = document.createElement('p');
+                        description.className = 'gallery-description';
+                        description.textContent = galleryNames[galleryId];
+                        elements.galleryList.appendChild(description);
+                    }
                 }
 
                 const carousel = document.createElement('div');
@@ -826,13 +1080,16 @@
         function renderOverviewGrid(filter) {
             elements.overviewGrid.innerHTML = '';
 
-            const col1 = document.createElement('div');
-            col1.className = 'masonry-col';
-            const col2 = document.createElement('div');
-            col2.className = 'masonry-col';
+            const isMobileLayout = window.matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse)').matches;
+            const columnCount = isMobileLayout ? 2 : 4;
+            const columns = [];
 
-            elements.overviewGrid.appendChild(col1);
-            elements.overviewGrid.appendChild(col2);
+            for (let i = 0; i < columnCount; i++) {
+                const column = document.createElement('div');
+                column.className = 'masonry-col';
+                columns.push(column);
+                elements.overviewGrid.appendChild(column);
+            }
 
             const galleryKeys = Object.keys(contentGalleries);
             
@@ -887,6 +1144,14 @@
                 renderState('gallery', 'gallery-8');
             } else if (hash === '#10') {
                 renderState('gallery', 'gallery-9');
+            } else if (/^#\d+$/.test(hash)) {
+                const galleryNumber = Number(hash.slice(1)) - 1;
+                const galleryId = `gallery-${galleryNumber}`;
+                if (contentGalleries[galleryId]) {
+                    renderState('gallery', galleryId);
+                } else {
+                    renderState('home');
+                }
             } else {
                 renderState('home');
             }
