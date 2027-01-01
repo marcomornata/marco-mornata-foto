@@ -1110,15 +1110,13 @@
 
                     card.appendChild(img);
 
-                    const visibleCardCount = col1.children.length + col2.children.length;
+                    const visibleCardCount = columns.reduce((total, column) => total + column.children.length, 0);
                     if (galleryId === 'gallery-8') {
-                        col2.appendChild(card);
+                        columns[1].appendChild(card);
                     } else if (galleryId === 'gallery-9') {
-                        col1.appendChild(card);
-                    } else if (visibleCardCount % 2 === 0) {
-                        col1.appendChild(card);
+                        columns[0].appendChild(card);
                     } else {
-                        col2.appendChild(card);
+                        columns[visibleCardCount % columnCount].appendChild(card);
                     }
                 }
             });
@@ -1158,6 +1156,14 @@
         }
 
         window.addEventListener('hashchange', handleRouteFromHash);
+        window.addEventListener('resize', () => {
+            clearTimeout(overviewResizeTimeout);
+            overviewResizeTimeout = setTimeout(() => {
+                if (currentTarget === 'overview') {
+                    renderOverviewGrid(currentFilter);
+                }
+            }, 150);
+        });
 
         document.addEventListener('DOMContentLoaded', () => {
             document.querySelectorAll('.nav-overview-trigger').forEach(el => {
