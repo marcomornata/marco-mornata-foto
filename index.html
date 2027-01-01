@@ -547,6 +547,7 @@
         let zoomResetTimeout;
         let homeLogoAnimationTimeout;
         let overviewResizeTimeout;
+        let overviewScrollPosition = null;
 
         const contentGalleries = {
             'gallery-1': [
@@ -909,6 +910,9 @@
                 const activeFilter = filter || currentFilter;
                 hash = `#1-${activeFilter}`;
             } else if (target === 'gallery' && param) {
+                if (window.matchMedia('(min-width: 769px)').matches) {
+                    overviewScrollPosition = window.scrollY;
+                }
                 const galleryNum = param.replace('gallery-', '');
                 hash = `#${parseInt(galleryNum) + 1}`;
             }
@@ -970,7 +974,14 @@
                 requestAnimationFrame(() => elements.galleryWrapper.classList.add('visible'));
             }
 
-            window.scrollTo(0, 0);
+            if (target === 'overview' && window.matchMedia('(min-width: 769px)').matches && overviewScrollPosition !== null) {
+                requestAnimationFrame(() => {
+                    window.scrollTo(0, overviewScrollPosition);
+                    overviewScrollPosition = null;
+                });
+            } else {
+                window.scrollTo(0, 0);
+            }
         }
 
         function updateTagButtonsUI(activeFilter) {
@@ -1198,7 +1209,7 @@
 
             if (e.key === 'Escape') {
                 const hash = window.location.hash;
-                if (hash === '#2' || hash === '#6' || hash === '#7' || hash === '#8' || hash === '#9') {
+                if (/^#\d+$/.test(hash) && hash !== '#0') {
                     navigateTo('overview');
                 } else if (hash.startsWith('#1')) {
                     navigateTo('home');
